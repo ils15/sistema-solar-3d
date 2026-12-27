@@ -291,6 +291,14 @@
   pointer-events: none;
 }
 
+/* Enquanto o hero editorial está visível (visão geral), os rótulos ficam
+   ocultos para não competir com o texto; eles surgem ao explorar ou focar. */
+.hero:not(.is-focused) .scene-label {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .scene-label__dot {
   width: 7px;
   height: 7px;

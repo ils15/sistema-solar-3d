@@ -173,7 +173,9 @@ visão geral.
    painel, play/pause, órbitas, rótulos, slider de velocidade, reset, tour (início, avanço,
    saída), filtros, CTA de card, menu mobile (abrir/Escape/link), bottom sheet na viewport e
    não sobreposição entre painel e barra do tour.
-5. Salva screenshots em `qa-artifacts/` e sai com código 0 (aprovado) ou 1 (reprovado).
+5. Abre também um contexto com `prefers-reduced-motion: reduce` e confirma que a cena inicia
+   pausada e que o conteúdo do hero permanece visível sem depender de animação.
+6. Salva screenshots em `qa-artifacts/` e sai com código 0 (aprovado) ou 1 (reprovado).
 
 ## Notas de implementação
 

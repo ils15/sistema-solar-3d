@@ -12,5 +12,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    // Three.js + cena procedural ficam em um único chunk esperado (~640 kB min / ~165 kB gzip).
+    chunkSizeWarningLimit: 800,
   },
 });

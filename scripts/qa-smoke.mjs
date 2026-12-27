@@ -88,10 +88,14 @@ function attachDiagnostics(page, label, errors) {
 
 function runBuild() {
   logSection('Build de produção');
-  const build = spawnSync(NPM_CMD, ['run', 'build'], {
+  const isWindows = process.platform === 'win32';
+  // No Windows, npm é um .cmd: chamamos via cmd.exe sem shell:true para evitar
+  // o aviso de depreciação DEP0190 e manter os argumentos fixos e seguros.
+  const command = isWindows ? process.env.ComSpec || 'cmd.exe' : NPM_CMD;
+  const args = isWindows ? ['/d', '/s', '/c', 'npm run build'] : ['run', 'build'];
+  const build = spawnSync(command, args, {
     cwd: APP_ROOT,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
   });
   if (build.status !== 0) {
     fail('build de produção (npm run build)', `exit ${build.status ?? 'desconhecido'}`);
@@ -226,9 +230,16 @@ async function checkNoOverflow(page, label) {
 
 async function takeScreenshot(page, name, options = {}) {
   const target = join(ARTIFACTS_DIR, name);
-  await page.screenshot({ path: target, ...options });
+  // Renderização por software (SwiftShader) pode ser lenta em páginas longas.
+  await page.screenshot({ path: target, timeout: 60000, ...options });
   const size = statSync(target).size;
   check(size > 20000, `screenshot ${name} gerado (${Math.round(size / 1024)} KB)`);
+}
+
+async function scrollToTop(page) {
+  // 'instant' ignora o scroll-behavior: smooth do CSS e evita cliques no meio da rolagem.
+  await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  await page.waitForTimeout(200);
 }
 
 async function readCommonContent(page, label) {
@@ -304,9 +315,8 @@ async function runDesktopTests(browser, baseURL) {
     await checkNoOverflow(page, label);
 
     await takeScreenshot(page, 'desktop-hero.png');
-    await takeScreenshot(page, 'desktop-full.png', { fullPage: true });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(200);
+    await takeScreenshot(page, 'desktop-full.png', { fullPage: true, timeout: 90000 });
+    await scrollToTop(page);
 
     // Seleção de astro pelo dock
     await page.locator('#planet-dock [data-body="terra"]').click();
@@ -320,7 +330,8 @@ async function runDesktopTests(browser, baseURL) {
       }),
       `${label}: estado do hero e do dock sincronizados com a seleção`
     );
-    await page.waitForTimeout(1500);
+    // Em renderização por software o voo de câmera pode levar alguns segundos reais.
+    await page.waitForTimeout(2800);
     await takeScreenshot(page, 'desktop-planet.png');
 
     // Navegação no painel
@@ -423,8 +434,7 @@ async function runDesktopTests(browser, baseURL) {
     await page.waitForTimeout(500);
     check((await readInfoName(page)) === 'Júpiter', `${label}: CTA do card abre Júpiter no explorador`, await readInfoName(page));
     await resetToOverview(page);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(250);
+    await scrollToTop(page);
     await checkNoOverflow(page, `${label} (final)`);
   } catch (error) {
     fail(`${label}: fluxo executado sem exceções`, error.message);
@@ -455,9 +465,8 @@ async function runMobileTests(browser, baseURL) {
     await checkNoOverflow(page, label);
 
     await takeScreenshot(page, 'mobile-hero.png');
-    await takeScreenshot(page, 'mobile-full.png', { fullPage: true });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(250);
+    await takeScreenshot(page, 'mobile-full.png', { fullPage: true, timeout: 90000 });
+    await scrollToTop(page);
 
     // Menu mobile: abrir com botão e fechar com Escape
     await page.locator('#menu-toggle').click();
@@ -493,19 +502,52 @@ async function runMobileTests(browser, baseURL) {
       expanded: document.getElementById('menu-toggle').getAttribute('aria-expanded'),
     }));
     check(!menuAfterLink.open && menuAfterLink.expanded === 'false', `${label}: clicar em link fecha o menu mobile`, JSON.stringify(menuAfterLink));
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(300);
+    await scrollToTop(page);
+    await page.waitForTimeout(150);
 
     // Selecionar a Terra pelo dock
     await page.locator('#planet-dock [data-body="terra"]').click();
     await page.waitForSelector('#info-panel:not([hidden])');
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(2800);
     check((await readInfoName(page)) === 'Terra', `${label}: dock seleciona Terra no mobile`, await readInfoName(page));
     const panelBox = await page.locator('#info-panel').boundingBox();
     check(
       Boolean(panelBox && panelBox.x >= -1 && panelBox.x + panelBox.width <= 391 && panelBox.y >= -1 && panelBox.y + panelBox.height <= 845),
       `${label}: painel de informações cabe na viewport`,
       JSON.stringify(panelBox)
+    );
+    const focusLayout = await page.evaluate(() => {
+      const labelEl = document.querySelector('.scene-label[data-body="terra"].is-active');
+      const labelRect = labelEl?.getBoundingClientRect();
+      const labelStyle = labelEl ? getComputedStyle(labelEl) : null;
+      const panelEl = document.getElementById('info-panel');
+      const panelRect = panelEl?.getBoundingClientRect();
+      const controls = document.getElementById('scene-controls')?.getBoundingClientRect();
+      return {
+        labelTop: labelRect?.top ?? null,
+        labelBottom: labelRect?.bottom ?? null,
+        labelVisible: Boolean(
+          labelEl &&
+            labelStyle &&
+            !labelEl.classList.contains('is-hidden') &&
+            labelStyle.visibility === 'visible' &&
+            Number(labelStyle.opacity) > 0.5
+        ),
+        panelTop: panelRect?.top ?? null,
+        controlsBottom: controls?.bottom ?? null,
+        innerHeight: window.innerHeight,
+      };
+    });
+    check(
+      Boolean(
+        focusLayout.labelVisible &&
+          focusLayout.labelTop !== null &&
+          focusLayout.panelTop !== null &&
+          focusLayout.labelTop >= 0 &&
+          focusLayout.labelBottom <= focusLayout.panelTop + 1
+      ),
+      `${label}: rótulo ativo do astro focado fica visível acima do painel`,
+      JSON.stringify(focusLayout)
     );
     await checkNoOverflow(page, `${label} (painel aberto)`);
     await takeScreenshot(page, 'mobile-planet.png');
@@ -543,6 +585,56 @@ async function runMobileTests(browser, baseURL) {
   }
 }
 
+async function runReducedMotionTest(browser, baseURL) {
+  logSection('Movimento reduzido (prefers-reduced-motion)');
+  const label = 'reduced-motion';
+  const errors = [];
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  attachDiagnostics(page, label, errors);
+
+  try {
+    const response = await page.goto(baseURL, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    check(Boolean(response && response.ok()), `${label}: página respondeu 200`, String(response?.status()));
+    await waitForLoaderGone(page);
+    const state = await page.evaluate(() => {
+      const play = document.getElementById('toggle-play');
+      const heroContent = document.getElementById('hero-content');
+      const title = document.getElementById('hero-title');
+      const styles = getComputedStyle(heroContent);
+      const titleRect = title?.getBoundingClientRect();
+      return {
+        matches: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        playPressed: play?.getAttribute('aria-pressed'),
+        playLabel: play?.getAttribute('aria-label'),
+        contentOpacity: styles.opacity,
+        contentVisibility: styles.visibility,
+        titleVisible: Boolean(titleRect && titleRect.width > 0 && titleRect.height > 0),
+      };
+    });
+    check(state.matches, `${label}: preferência reconhecida pelo navegador`, JSON.stringify(state));
+    check(
+      state.playPressed === 'false' && state.playLabel === 'Retomar animação',
+      `${label}: cena inicia pausada`,
+      JSON.stringify(state)
+    );
+    check(
+      state.contentVisibility === 'visible' && Number(state.contentOpacity) > 0.9 && state.titleVisible,
+      `${label}: conteúdo do hero visível sem depender de animação`,
+      JSON.stringify(state)
+    );
+    await checkNoOverflow(page, label);
+  } catch (error) {
+    fail(`${label}: fluxo executado sem exceções`, error.message);
+  } finally {
+    check(errors.length === 0, `${label}: sem erros de console/rede`, errors.join(' | '));
+    await context.close();
+  }
+}
+
 async function main() {
   console.log('[QA] Sistema Solar 3D — smoke test (desktop + mobile)');
   if (!runBuild()) {
@@ -559,6 +651,7 @@ async function main() {
     browser = await launchBrowser();
     await runDesktopTests(browser, baseURL);
     await runMobileTests(browser, baseURL);
+    await runReducedMotionTest(browser, baseURL);
   } catch (error) {
     fail('execução geral do QA', error.message);
   } finally {

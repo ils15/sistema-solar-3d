@@ -759,6 +759,21 @@ export function createSolarSystem(options = {}) {
       .addScaledVector(WORLD_UP, frameOffset.vertical);
   }
 
+  /**
+   * Em viewports compactos (<= 900px), o painel de informações vira bottom sheet.
+   * Ao focar um astro, desloca a lente para cima (view offset) para que o planeta
+   * apareça na metade superior, acima do painel. No desktop não há deslocamento.
+   */
+  function updateViewOffset() {
+    const compactViewport = size.width <= 900;
+    if (focusId !== null && compactViewport) {
+      const fraction = size.height > size.width ? 0.14 : 0.1;
+      camera.setViewOffset(camera.aspect, 1, 0, fraction, camera.aspect, 1);
+    } else {
+      camera.clearViewOffset();
+    }
+  }
+
   function applyOverviewImmediate() {
     const pose = getOverviewPose();
     camera.position.copy(pose.position);
@@ -796,6 +811,7 @@ export function createSolarSystem(options = {}) {
 
     focusId = targetId;
     updateOrbitHighlight();
+    updateViewOffset();
 
     const durationBase = reducedMotion ? 0.35 : 1.25;
 
@@ -968,6 +984,15 @@ export function createSolarSystem(options = {}) {
       const record = bodyEntries.get(body.id);
       if (!el || !record) continue;
 
+      // Em viewports compactos, com um astro em foco, mostramos apenas o rótulo
+      // do astro ativo (evita rótulos secundários sob o header/controles).
+      const active = focusId === body.id;
+      if (focusId !== null && width <= 900 && !active) {
+        el.classList.add('is-hidden');
+        el.classList.remove('is-active');
+        continue;
+      }
+
       const worldPos = record.anchor.getWorldPosition(tmpVec);
       const distanceToCamera = camera.position.distanceTo(worldPos);
       const top = tmpVecB.copy(worldPos);
@@ -990,8 +1015,12 @@ export function createSolarSystem(options = {}) {
       }
 
       const x = (top.x * 0.5 + 0.5) * width;
-      const y = (-top.y * 0.5 + 0.5) * height;
-      const active = focusId === body.id;
+      let y = (-top.y * 0.5 + 0.5) * height;
+      // Em viewports compactos o rótulo ativo não pode subir para trás do header
+      // ou dos controles: limitamos sua âncora a uma faixa segura abaixo deles.
+      if (active && width <= 900) {
+        y = Math.max(y, 172);
+      }
       entries.push({
         el,
         name: body.name || body.id,
@@ -1046,12 +1075,17 @@ export function createSolarSystem(options = {}) {
   function animate() {
     if (disposed) return;
     const now = performance.now();
-    const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0), 0.05);
+    const rawSeconds = Math.max((now - lastFrameTime) / 1000, 0);
     lastFrameTime = now;
+    // A simulação usa passos limitados (estabilidade em quedas de FPS);
+    // o voo de câmera usa o tempo real limitado a 0,12 s para durar ~1,25 s
+    // mesmo em dispositivos lentos ou em renderização por software.
+    const dt = Math.min(rawSeconds, 0.05);
+    const cameraDt = Math.min(rawSeconds, 0.12);
     if (!paused) elapsed += dt * speed;
 
     updateBodies();
-    updateCamera(dt);
+    updateCamera(cameraDt);
     controls.update();
     // O céu acompanha a câmera (esfera infinita): as estrelas ficam sempre ao fundo,
     // nunca entre a câmera e os planetas, e o teste de profundidade continua valendo.
@@ -1086,7 +1120,7 @@ export function createSolarSystem(options = {}) {
     renderer.setSize(width, height, false);
 
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    updateViewOffset();
 
     const overviewPose = getOverviewPose();
     controls.maxDistance = Math.max(overviewPose.distance * 1.3, 75);

@@ -75,7 +75,7 @@
     padding: 12px;
     border: 1px solid var(--stroke);
     border-radius: var(--radius-lg);
-    background: rgba(7, 10, 24, 0.96);
+    background: #060814;
     box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     opacity: 0;
     visibility: hidden;
@@ -112,16 +112,22 @@
     display: none;
   }
 
-  /* Hero: conteúdo começa abaixo dos controles da cena */
+  /* Hero: conteúdo começa abaixo dos controles da cena.
+     O shade escurece a cena enquanto o texto editorial está visível e
+     clareia quando o hero entra em modo exploração/seleção/tour. */
   .hero__shade {
     background:
       linear-gradient(
         180deg,
-        rgba(3, 4, 10, 0.86) 0%,
-        rgba(3, 4, 10, 0.52) 28%,
-        rgba(3, 4, 10, 0.2) 52%,
-        rgba(3, 4, 10, 0.88) 100%
+        rgba(3, 4, 10, 0.92) 0%,
+        rgba(3, 4, 10, 0.82) 28%,
+        rgba(3, 4, 10, 0.66) 52%,
+        rgba(3, 4, 10, 0.93) 100%
       );
+  }
+
+  .hero.is-focused .hero__shade {
+    opacity: 0.28;
   }
 
   .hero__content {
@@ -163,7 +169,7 @@
     bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     left: 10px;
     width: auto;
-    max-height: min(56svh, 500px);
+    max-height: min(48svh, 430px);
     padding: 22px 20px 18px;
     border-radius: 24px;
     animation-name: sheetIn;
@@ -175,7 +181,7 @@
 
   .hero.is-touring .info-panel {
     bottom: calc(140px + env(safe-area-inset-bottom, 0px));
-    max-height: min(48svh, 440px);
+    max-height: min(40svh, 340px);
   }
 
   /* Barra do tour acima do dock */
@@ -329,12 +335,12 @@
   }
 
   .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .chip-btn {
-    height: 32px;
+    height: 34px;
     padding: 0 10px;
     font-size: 0.72rem;
   }
@@ -378,7 +384,7 @@
   }
 
   .dock-btn {
-    height: 34px;
+    height: 36px;
     padding: 0 10px;
     font-size: 0.74rem;
   }
@@ -418,14 +424,14 @@
     bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     left: 8px;
     right: 8px;
-    max-height: min(58svh, 500px);
+    max-height: min(48svh, 420px);
     padding: 20px 17px 17px;
     border-radius: 22px;
   }
 
   .hero.is-touring .info-panel {
     bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-    max-height: min(46svh, 400px);
+    max-height: min(40svh, 330px);
   }
 
   .info-panel__name {
