@@ -1,8 +1,48 @@
 /**
- * Texturas procedurais do Sistema Solar.
- * Tudo é gerado em <canvas> no navegador — nenhuma imagem ou asset externo.
+ * Texturas do Sistema Solar.
+ *
+ * Mapas planetários reais (Solar System Scope / CC BY 4.0, baseados em dados
+ * NASA) são embutidos localmente pelo Vite e aplicados sobre as superfícies.
+ * As funções procedurais em <canvas> continuam aqui como fallback imediato
+ * (e para brilho, estrelas, nebulosas e luas secundárias): se algum mapa não
+ * carregar, o planeta continua visível com a textura procedural.
  */
 import * as THREE from 'three';
+
+import sunUrl from '../assets/textures/sun.webp';
+import mercuryUrl from '../assets/textures/mercury.webp';
+import venusUrl from '../assets/textures/venus.webp';
+import earthUrl from '../assets/textures/earth.webp';
+import earthCloudsUrl from '../assets/textures/earth_clouds.webp';
+import moonUrl from '../assets/textures/moon.webp';
+import marsUrl from '../assets/textures/mars.webp';
+import jupiterUrl from '../assets/textures/jupiter.webp';
+import saturnUrl from '../assets/textures/saturn.webp';
+import saturnRingUrl from '../assets/textures/saturn_ring.webp';
+import uranusUrl from '../assets/textures/uranus.webp';
+import neptuneUrl from '../assets/textures/neptune.webp';
+
+/** Mapas equirretangulares reais por id de astro (arquivos locais otimizados em WebP). */
+export const BODY_TEXTURE_URLS = Object.freeze({
+  sol: sunUrl,
+  mercurio: mercuryUrl,
+  venus: venusUrl,
+  terra: earthUrl,
+  marte: marsUrl,
+  jupiter: jupiterUrl,
+  saturno: saturnUrl,
+  urano: uranusUrl,
+  netuno: neptuneUrl,
+});
+
+/** Camada de nuvens da Terra (RGBA: alpha derivado da luminância). */
+export const EARTH_CLOUDS_TEXTURE_URL = earthCloudsUrl;
+
+/** Mapa da Lua terrestre. */
+export const MOON_TEXTURE_URL = moonUrl;
+
+/** Faixa radial dos anéis de Saturno com canal alpha (u = raio interno → externo). */
+export const SATURN_RING_TEXTURE_URL = saturnRingUrl;
 
 const TAU = Math.PI * 2;
 

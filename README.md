@@ -3,15 +3,19 @@
 Um site interativo, animado e em 3D sobre o Sistema Solar. A proposta é transformar dados
 astronômicos em uma experiência visual: gire a cena, aproxime-se dos planetas, faça uma
 viagem guiada do Sol a Netuno e compare tamanhos e distâncias — tudo no navegador, sem
-backend e sem assets externos.
+backend e sem requisições externas em tempo de execução.
 
 ## Destaques
 
 - **Cena 3D em tempo real (Three.js/WebGL)**: Sol com brilho e textura animada, oito planetas
-  com texturas procedurais próprias, órbitas, cinturão de asteroides, anéis de Saturno e Urano,
-  luas, campo estelar e nebulosas.
-- **Texturas 100% procedurais**: geradas em `<canvas>` no carregamento, com ruído, faixas,
-  crateras, continentes, nuvens e calotas polares. Nada é baixado de CDNs ou serviços externos.
+  com mapas reais, órbitas, cinturão de asteroides, anéis de Saturno e Urano, luas, campo
+  estelar e nebulosas.
+- **Texturas realistas embutidas**: mapas equirretangulares do Sol, dos oito planetas, da Lua,
+  das nuvens da Terra e dos anéis de Saturno (Solar System Scope, CC BY 4.0, baseados em dados
+  NASA), otimizados em WebP e empacotados localmente — nada é baixado de CDNs ou serviços
+  externos em tempo de execução. A Terra ganha camada de nuvens com canal alpha, brilho
+  atmosférico e rotação diferenciada; se algum mapa falhar, o fallback procedural em
+  `<canvas>` mantém o planeta visível.
 - **Interação direta**: arraste para orbitar, use o scroll/pinça para zoom e clique em um astro
   (ou no rótulo dele) para focar a câmera. O seletor de astros no rodapé do hero também leva
   você a qualquer um dos nove corpos.
@@ -86,9 +90,11 @@ sistema-solar-3d/
 │  ├─ main.js                  # estado da UI, eventos, tour, filtros, loader/fallback
 │  ├─ data/
 │  │  └─ solar-system.js       # dados dos 9 astros, curiosidades, tour e rótulos
+│  ├─ assets/
+│  │  └─ textures/             # mapas reais em WebP (Solar System Scope, CC BY 4.0) + CREDITS.md
 │  ├─ scene/
 │  │  ├─ solar-system.js       # cena Three.js, câmera, raycast, animação e controller
-│  │  └─ textures.js           # texturas procedurais em canvas (planetas, anéis, brilho...)
+│  │  └─ textures.js           # URLs dos mapas reais + fallback procedural (planetas, anéis, brilho...)
 │  ├─ ui/
 │  │  └─ render.js             # templates de cards, gráficos, fatos, painel e dots do tour
 │  └─ styles/
@@ -155,7 +161,10 @@ visão geral.
   cena são desabilitados sem erros no console.
 - **Performance**: `pixelRatio` limitado a 2 (1,75 em ponteiros grossos), geometrias moderadas,
   cinturão de asteroides com `InstancedMesh` (720 rochas), estrelas em `Points` com textura
-  aditiva e sem post-processing pesado. Texturas procedurais são geradas uma vez na carga.
+  aditiva e sem post-processing pesado. Os mapas reais (≈2 MB em WebP) são carregados uma única
+  vez e a cena só libera o loader depois que eles chegam; brilho, estrelas, nebulosas, anéis de
+  Urano e luas secundárias continuam procedurais em canvas. Um watchdog de 6 s garante que a
+  cena abra com os fallbacks mesmo se algum asset local falhar.
 - **Responsividade**: breakpoints em 1100, 1024, 900, 760, 680 e 460 px. O painel vira bottom
   sheet e o tour se reposiciona acima do dock no mobile; o dock tem rolagem horizontal própria.
 
@@ -196,6 +205,14 @@ visão geral.
 - [Vite](https://vite.dev/) — build e dev server.
 - [Fontsource](https://fontsource.org/) — Space Grotesk e Inter empacotadas localmente.
 - [Playwright](https://playwright.dev/) — automação do QA.
+- **Mapas planetários**: [Solar System Scope](https://www.solarsystemscope.com/textures/) —
+  licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), mapas equirretangulares
+  baseados em dados NASA (MESSENGER, Viking, Cassini, Hubble, Blue Marble e outros). Os arquivos
+  locais em `src/assets/textures/` são versões WebP redimensionadas (Lanczos) dos originais 2k/4k/8k;
+  as nuvens da Terra receberam alpha derivado da luminância e os anéis de Saturno foram reduzidos
+  para uma faixa radial. Detalhes e links por arquivo em
+  [`src/assets/textures/CREDITS.md`](./src/assets/textures/CREDITS.md). A Solar System Scope não
+  endossa este projeto.
 - Dados astronômicos de divulgação pública (NASA Science e materiais educativos equivalentes);
   valores arredondados e sem finalidade científica.
 

@@ -106,14 +106,14 @@ export function createSolarSystem({
 Regras obrigatórias:
 
 - **Nunca lançar exceção para fora de `createSolarSystem`**: capturar falhas de WebGL/renderer, chamar `onError(error)` e retornar um controller no-op seguro. Se o contexto WebGL for perdido (`webglcontextlost`), chamar `onError`.
-- **Sem rede**: nenhuma textura, fonte, HDR ou script externo; tudo procedural/local. Sem dependências novas além de `three`.
+- **Sem rede em runtime**: nenhuma textura, fonte, HDR ou script externo é buscado de CDNs; os mapas planetários reais ficam embutidos localmente em `src/assets/textures/` (WebP, Solar System Scope/CC BY 4.0) e são carregados pelo Vite. As funções procedurais de `src/scene/textures.js` continuam como fallback imediato (e para brilho, estrelas, nebulosas, anéis de Urano e luas secundárias). Sem dependências novas além de `three`.
 - **Canvas**: criar `<canvas class="scene-canvas">` dentro de `container`, ocupando 100% (CSS da cena fica com T03; o canvas deve ter `display:block; width:100%; height:100%` via classe).
 - **Cena mínima**:
-  - Sol no centro: esfera com textura procedural animada/rotativa, material emissivo/brilhante, glow aditivo (sprites ou shader), luz pontual no centro iluminando os planetas + luz ambiente suave.
-  - 8 planetas: esferas com texturas procedurais distintas e reconhecíveis (Mercúrio craterado acinzentado; Vênus dourado com nuvens; Terra com oceanos, continentes, gelo e nuvens; Marte avermelhado com calotas; Júpiter com faixas e Grande Mancha Vermelha; Saturno dourado com faixas; Urano ciano; Netuno azul-profundo). Usar `scene.palette`, `scene.textureType` e `scene.radius`.
+  - Sol no centro: esfera com mapa real do Sol (fallback procedural) girando, material brilhante, glow aditivo (sprites ou shader), luz pontual no centro iluminando os planetas + luz ambiente suave.
+  - 8 planetas: esferas com mapas reais equirretangulares (Mercúrio, Vênus atmosférico, Terra diurna + camada de nuvens com alpha + brilho atmosférico, Marte, Júpiter, Saturno, Urano e Netuno), aplicados de forma assíncrona sobre o fallback procedural; se um mapa falhar, o fallback permanece. Usar `scene.palette`, `scene.textureType` e `scene.radius`.
   - Órbitas: linhas circulares finas e translúcidas em volta do Sol, na cor do planeta, no raio `scene.orbitRadius`; agrupadas para `setOrbitsVisible`.
   - Cinturão de asteroides: entre Marte (10.0) e Júpiter (13.4), p.ex. `InstancedMesh` com 400–900 rochas pequenas, rotação lenta.
-  - Anéis: Saturno e Urano conforme `scene.rings`, com textura procedural em anel (gradiente/faixas com transparência), `DoubleSide`, inclinados junto com o planeta.
+  - Anéis: Saturno com mapa radial real (`saturn_ring.webp`, alpha) e Urano com textura procedural em anel, ambos com transparência, `DoubleSide` e inclinados junto com o planeta.
   - Luas: para cada `scene.moons`, esfera pequena orbitando o planeta pai (usar `radius * pai.scene.radius` e `orbitRadius * pai.scene.radius`), com cor `color`; podem ser `MeshStandardMaterial`/`MeshBasicMaterial`.
   - Estrelas: campo estelar com pelo menos ~2.000 pontos (cores levemente variadas), mais uma camada suave de poeira/nebulosa opcional; nada de imagens externas.
   - Rótulos HTML: criar um `div.scene-label` por astro dentro de `labelsContainer`, com `data-body="<id>"` e texto `name`; projetar a posição 3D do astro para pixels a cada frame (`style.transform = translate3d(...) translate(-50%, -50%)`); alternar classes `is-active` (astro em foco) e `is-hidden` (atrás da câmera, fora da tela, ou rótulos desligados). Clique no rótulo chama `onSelect(id)`. Os rótulos devem ser visually elegantes e legíveis sobre a cena.

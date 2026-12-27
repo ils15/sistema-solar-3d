@@ -509,8 +509,20 @@
 }
 
 .site-footer__credit {
+  max-width: 440px;
   color: var(--ink-faint);
   font-size: 0.76rem;
   line-height: 1.6;
-  white-space: nowrap;
+  text-align: right;
+}
+
+.site-footer__credit a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--dur-fast) ease;
+}
+
+.site-footer__credit a:hover {
+  color: var(--ink);
 }

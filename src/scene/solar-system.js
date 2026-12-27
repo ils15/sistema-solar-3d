@@ -5,6 +5,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
+  BODY_TEXTURE_URLS,
+  EARTH_CLOUDS_TEXTURE_URL,
+  MOON_TEXTURE_URL,
+  SATURN_RING_TEXTURE_URL,
   createBodyTexture,
   createGlowTexture,
   createMoonTexture,
@@ -93,6 +97,11 @@ export function createSolarSystem(options = {}) {
 
   let disposed = false;
   let readyNotified = false;
+  let firstFrameRendered = false;
+  let textureJobsSettled = false;
+  let pendingTextureJobs = 0;
+  let totalTextureJobs = 0;
+  let assetsTimeout = 0;
   let paused = Boolean(startPaused);
   let speed = 1;
   let elapsed = 0;
@@ -139,9 +148,111 @@ export function createSolarSystem(options = {}) {
   const activePointers = new Set();
 
   const disposeTextures = new Set();
+  const textureLoader = new THREE.TextureLoader();
 
   function applyProgress(fraction) {
     reportProgress(fraction);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Mapas planetários reais (assíncronos) com fallback procedural
+  // ---------------------------------------------------------------------------
+  function configureRealTexture(texture, { clamp = false } = {}) {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    texture.needsUpdate = true;
+    return texture;
+  }
+
+  function decrementPendingTextureJobs() {
+    pendingTextureJobs = Math.max(0, pendingTextureJobs - 1);
+  }
+
+  function maybeNotifyReady() {
+    if (disposed || readyNotified || !firstFrameRendered || !textureJobsSettled) return;
+    readyNotified = true;
+    applyProgress(1);
+    try {
+      onReady?.();
+    } catch {
+      /* callback do app */
+    }
+  }
+
+  function finishTextureJobsIfDone() {
+    if (pendingTextureJobs > 0 || textureJobsSettled) return;
+    textureJobsSettled = true;
+    window.clearTimeout(assetsTimeout);
+    assetsTimeout = 0;
+    applyProgress(0.99);
+    maybeNotifyReady();
+  }
+
+  /**
+   * Carrega um mapa real local e aplica via callback. Enquanto carrega (ou se
+   * falhar), a textura procedural criada em buildSun/buildPlanet permanece.
+   */
+  function queueRealTexture(url, apply, { clamp = false } = {}) {
+    if (!url) return;
+    totalTextureJobs += 1;
+    pendingTextureJobs += 1;
+    textureLoader.load(
+      url,
+      (texture) => {
+        decrementPendingTextureJobs();
+        if (disposed) {
+          texture.dispose();
+          finishTextureJobsIfDone();
+          return;
+        }
+        configureRealTexture(texture, { clamp });
+        disposeTextures.add(texture);
+        try {
+          apply(texture);
+          if (!textureJobsSettled) {
+            const completed = totalTextureJobs - pendingTextureJobs;
+            applyProgress(0.93 + (completed / Math.max(1, totalTextureJobs)) * 0.05);
+          }
+        } catch {
+          disposeTextures.delete(texture);
+          texture.dispose();
+        }
+        finishTextureJobsIfDone();
+      },
+      undefined,
+      () => {
+        // Mantém o fallback procedural deste mapa; não bloqueia o restante da cena.
+        decrementPendingTextureJobs();
+        finishTextureJobsIfDone();
+      }
+    );
+  }
+
+  function swapMaterialTexture(material, realTexture, previousTexture = material.map) {
+    material.map = realTexture;
+    material.needsUpdate = true;
+    if (previousTexture && previousTexture !== realTexture) {
+      disposeTextures.delete(previousTexture);
+      previousTexture.dispose();
+    }
+  }
+
+  function startTextureLoadingWatchdog() {
+    if (textureJobsSettled) return;
+    if (pendingTextureJobs <= 0) {
+      textureJobsSettled = true;
+      applyProgress(0.99);
+      return;
+    }
+    // Segurança: se algum asset local demorar/falhar, libera a cena com os
+    // fallbacks procedurais em vez de prender o loader.
+    assetsTimeout = window.setTimeout(() => {
+      if (textureJobsSettled || disposed) return;
+      pendingTextureJobs = 0;
+      finishTextureJobsIfDone();
+    }, 6000);
   }
 
   // ---------------------------------------------------------------------------
@@ -313,6 +424,7 @@ export function createSolarSystem(options = {}) {
     mesh.userData.bodyId = body.id;
     group.add(mesh);
     pickTargets.push(mesh);
+    queueRealTexture(BODY_TEXTURE_URLS[body.id], (realTexture) => swapMaterialTexture(material, realTexture));
 
     const glowTexture = createGlowTexture(config.glow || ['#fff3b0', '#ff9d2e', '#ff4d00']);
     disposeTextures.add(glowTexture);
@@ -385,6 +497,9 @@ export function createSolarSystem(options = {}) {
       const mesh = new THREE.Mesh(geometry, material);
       mesh.name = `moon-${moon.name || index}`;
       tiltGroup.add(mesh);
+      if (moon.name === 'Lua') {
+        queueRealTexture(MOON_TEXTURE_URL, (realTexture) => swapMaterialTexture(material, realTexture), { clamp: true });
+      }
       moons.push({
         mesh,
         orbitDistance,
@@ -426,7 +541,41 @@ export function createSolarSystem(options = {}) {
     ring.renderOrder = 0;
     ring.name = `rings-${body.id}`;
     tiltGroup.add(ring);
+    if (body.id === 'saturno') {
+      // Anéis reais de Saturno (faixa radial com alpha); Urano mantém o anel procedural.
+      queueRealTexture(
+        SATURN_RING_TEXTURE_URL,
+        (realTexture) => swapMaterialTexture(material, realTexture),
+        { clamp: true }
+      );
+    }
     return ring;
+  }
+
+  function buildEarthClouds(body, tiltGroup, radius) {
+    if (body.id !== 'terra') return null;
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.9,
+      roughness: 1,
+      metalness: 0,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    });
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.012, 64, 48), material);
+    mesh.name = 'earth-clouds';
+    mesh.visible = false;
+    mesh.renderOrder = 2;
+    tiltGroup.add(mesh);
+    queueRealTexture(EARTH_CLOUDS_TEXTURE_URL, (cloudTexture) => {
+      material.map = cloudTexture;
+      material.needsUpdate = true;
+      mesh.visible = true;
+    });
+    return mesh;
   }
 
   function buildAtmosphere(body, tiltGroup, radius) {
@@ -486,17 +635,20 @@ export function createSolarSystem(options = {}) {
     const texture = createBodyTexture(body);
     disposeTextures.add(texture);
     const geometry = new THREE.SphereGeometry(radius, 64, 48);
+    const isEarth = body.id === 'terra';
     const material = new THREE.MeshStandardMaterial({
       map: texture,
-      roughness: 0.9,
-      metalness: 0.03,
+      roughness: isEarth ? 0.8 : 0.9,
+      metalness: isEarth ? 0.02 : 0.03,
     });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.userData.bodyId = body.id;
     mesh.name = `planet-${body.id}`;
     tiltGroup.add(mesh);
     pickTargets.push(mesh);
+    queueRealTexture(BODY_TEXTURE_URLS[body.id], (realTexture) => swapMaterialTexture(material, realTexture));
 
+    const cloudMesh = buildEarthClouds(body, tiltGroup, radius);
     const ring = buildRing(body, tiltGroup, radius, seed);
     const atmosphere = buildAtmosphere(body, tiltGroup, radius);
     const moons = buildMoons(body, tiltGroup, radius, seed);
@@ -538,6 +690,7 @@ export function createSolarSystem(options = {}) {
       labelLift: radius * (config.rings ? 2.0 : 1.35) + 0.25,
       orbitLine,
       defaultOrbitOpacity,
+      cloudMesh,
       ring,
       atmosphere,
       moons,
@@ -657,6 +810,9 @@ export function createSolarSystem(options = {}) {
     renderer.domElement.remove();
     return createEmptyController();
   }
+
+  // Todos os mapas reais já foram enfileirados durante a construção.
+  startTextureLoadingWatchdog();
 
   // ---------------------------------------------------------------------------
   // Câmera: visão geral, foco e acompanhamento
@@ -948,6 +1104,9 @@ export function createSolarSystem(options = {}) {
       const angle = entry.phase + elapsed * entry.orbitSpeed;
       entry.pivot.position.set(Math.cos(angle) * entry.orbitRadius, 0, Math.sin(angle) * entry.orbitRadius);
       entry.mesh.rotation.y = elapsed * entry.rotationSpeed;
+      if (entry.cloudMesh) {
+        entry.cloudMesh.rotation.y = elapsed * entry.rotationSpeed * 1.12 + 0.6;
+      }
 
       for (const moon of entry.moons) {
         const moonAngle = moon.phase + elapsed * moon.speed;
@@ -1093,15 +1252,8 @@ export function createSolarSystem(options = {}) {
     renderer.render(scene, camera);
     updateLabels();
 
-    if (!readyNotified) {
-      readyNotified = true;
-      applyProgress(1);
-      try {
-        onReady?.();
-      } catch {
-        /* callback do app */
-      }
-    }
+    firstFrameRendered = true;
+    maybeNotifyReady();
   }
 
   // ---------------------------------------------------------------------------
@@ -1215,7 +1367,6 @@ export function createSolarSystem(options = {}) {
   resize();
   applyOverviewImmediate();
   updateBodies();
-  applyProgress(0.97);
 
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(() => resize());
@@ -1262,6 +1413,9 @@ export function createSolarSystem(options = {}) {
     dispose() {
       if (disposed) return;
       disposed = true;
+      window.clearTimeout(assetsTimeout);
+      assetsTimeout = 0;
+      pendingTextureJobs = 0;
       renderer.setAnimationLoop(null);
       window.removeEventListener('resize', resize);
       resizeObserver?.disconnect();

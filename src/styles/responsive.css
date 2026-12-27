@@ -282,7 +282,8 @@
   }
 
   .site-footer__credit {
-    white-space: normal;
+    max-width: none;
+    text-align: left;
   }
 }
 
