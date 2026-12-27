@@ -1,0 +1,39 @@
+{
+  "schema": "pantheon-eval-scorecard/v1",
+  "run_id": "run-substitua-por-id",
+  "snapshot": "eval-solar-system-3d-v1",
+  "blind": true,
+  "judge_notes": "Preencha com uma frase sobre o modo de julgamento.",
+  "weights": {
+    "evidence": 1,
+    "technical": 1,
+    "specificity": 1,
+    "coverage": 1,
+    "prioritization": 1,
+    "communication": 1
+  },
+  "reports": [
+    {
+      "agent": "apollo",
+      "output": "evals/results/run-substitua-por-id/apollo.md",
+      "validator": "PASS",
+      "scores": {
+        "evidence": { "score": 0, "notes": "" },
+        "technical": { "score": 0, "notes": "" },
+        "specificity": { "score": 0, "notes": "" },
+        "coverage": { "score": 0, "notes": "" },
+        "prioritization": { "score": 0, "notes": "" },
+        "communication": { "score": 0, "notes": "" }
+      },
+      "penalties": [],
+      "total": 0,
+      "max": 24,
+      "verdict": "PENDING",
+      "strengths": [],
+      "gaps": [],
+      "evidence_failures": []
+    }
+  ],
+  "ranking": [],
+  "calibration_notes": ""
+}

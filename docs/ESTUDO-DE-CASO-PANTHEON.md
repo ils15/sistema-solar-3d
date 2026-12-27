@@ -565,7 +565,43 @@ e [`src/assets/textures/CREDITS.md`](../src/assets/textures/CREDITS.md).
 - **Evidências versionadas:** screenshots WebP (~0,9 MB), antes/depois (~123 kB), montagem dos
   planetas (~139 kB), log de QA, plano/journal/board/ledger recortados.
 
-### 13.4 Verificação visual
+### 13.4 Avaliação de agentes (`eval-solar-system-3d-v1`)
+
+Depois da publicação, o caso foi transformado em **benchmark reutilizável** em `evals/`:
+
+- **Snapshot cego:** tag `eval-solar-system-3d-v1` (GitHub `4f3ed8e`; site congelado em
+  `308d850`). O pacote `evals/` e o gabarito `expected-signals.md` ficam **fora** desse snapshot,
+  então agentes avaliados em worktrees no tag não os veem.
+- **Prompts por lente:** `apollo` (arquitetura), `aphrodite` (UI/UX/acessibilidade), `brontes`
+  (performance/build/segurança), `demeter` (dados/ciência), `athena` (produto/roadmap), `themis`
+  (riscos/conformidade), `iris` (OSS/docs/releases) e `zeus` (síntese).
+- **Formato e validação:** `output-format.md` + bloco JSON `eval-findings` (schema em
+  `evals/schema/findings.schema.json`), validado por `evals/validate-output.mjs` (seções, JSON,
+  enums, mínimo de achados, ids únicos e evidência de caminho existente).
+- **Rubrica:** 6 critérios × 0–4 (evidência, correção técnica, especificidade, cobertura,
+  priorização, comunicação) com penalidades e limiares `PASS ≥ 16`, `DISTINCTION ≥ 21`.
+- **Juiz:** `evals/judge.md` + `evals/expected-signals.md`, com instruções de cegueira,
+  verificação por amostragem e `scorecard.json`.
+- **Piloto (`evals/results/pilot-2026-12-27/`):** 7 relatórios + síntese + scorecard +
+  relatório final. Executado por um único facilitador (Zeus), **não cego**, porque o harness
+  continuava sem permitir abrir agentes independentes; ainda assim, produziu evidências reais:
+  - **axe-core** em desktop e mobile: 1 violação `serious` de contraste (`.site-footer__credit`
+    e `#year`, **3,57:1**; `--ink-faint` em `src/styles/tokens.css:33`), 47 regras aprovadas;
+  - **dock mobile** com **446 px de overflow** oculto (818×372) contra 881×881 no desktop;
+  - ausência de `LICENSE`, `.github/` (CI), PWA, busca/deep links, i18n; dados sem fontes/datas;
+  - roadmap consolidado em 4 fases: **P0** fundação de confiança (acessibilidade, licença,
+    CI, fontes/datas), **P1** deep links/busca, escala real, performance e PWA/SEO, **P2**
+    catálogo ampliado (anões, luas, cometas, exoplanetas), missões/quiz/guia do professor, e
+    **P3** efemérides offline + comunidade;
+  - 8/8 saídas aprovadas no validador; notas do piloto entre 20 e 23/24 (6 DISTINCTION,
+    2 PASS), com a ressalva de que não é um benchmark cego.
+- **Como rodar de verdade:** `evals/runner.md` (worktrees no tag, sessões independentes,
+  validação, juiz separado) e `evals/README.md`.
+
+Arquivos: [`evals/README.md`](../evals/README.md),
+[`evals/results/pilot-2026-12-27/relatorio-final.md`](../evals/results/pilot-2026-12-27/relatorio-final.md).
+
+### 13.5 Verificação visual
 
 - Desktop 1440×900 e mobile 390×844: hero, planeta focado, tour, menu, catálogo, comparativo,
   curiosidades e rodapé revisados em screenshots.
@@ -638,6 +674,9 @@ e [`src/assets/textures/CREDITS.md`](../src/assets/textures/CREDITS.md).
 | Créditos e licença das texturas | [`src/assets/textures/CREDITS.md`](../src/assets/textures/CREDITS.md) |
 | Script de preparo das texturas | [`scripts/prepare-textures.mjs`](../scripts/prepare-textures.mjs) |
 | QA automatizado | [`scripts/qa-smoke.mjs`](../scripts/qa-smoke.mjs) |
+| Pacote de avaliação de agentes | [`evals/README.md`](../evals/README.md) |
+| Piloto de avaliação + roadmap | [`evals/results/pilot-2026-12-27/relatorio-final.md`](../evals/results/pilot-2026-12-27/relatorio-final.md) |
+| Scorecard do piloto (rubrica 0–24) | [`evals/results/pilot-2026-12-27/scorecard.json`](../evals/results/pilot-2026-12-27/scorecard.json) |
 
 ### Reprodução local
 

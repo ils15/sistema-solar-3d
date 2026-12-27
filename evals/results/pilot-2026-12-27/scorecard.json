@@ -1,0 +1,236 @@
+{
+  "schema": "pantheon-eval-scorecard/v1",
+  "run_id": "pilot-2026-12-27",
+  "snapshot": "eval-solar-system-3d-v1",
+  "blind": false,
+  "mode": "single-facilitator",
+  "judge_notes": "Piloto executado por Zeus no mesmo harness em que os workers independentes estavam bloqueados (caller=build). As lentes foram aplicadas pelo mesmo facilitador, com verificação real de axe-core e build/QA; os scores servem para calibrar a rubrica e o formato, não como benchmark cego de modelos.",
+  "weights": {
+    "evidence": 1,
+    "technical": 1,
+    "specificity": 1,
+    "coverage": 1,
+    "prioritization": 1,
+    "communication": 1
+  },
+  "reports": [
+    {
+      "agent": "apollo",
+      "output": "evals/results/pilot-2026-12-27/apollo.md",
+      "validator": "PASS",
+      "findings": 5,
+      "scores": {
+        "evidence": { "score": 3, "notes": "Cita caminhos e linhas corretos; não executou perfil de CPU/memória." },
+        "technical": { "score": 4, "notes": "Propostas viáveis no stack e compatíveis com o contrato." },
+        "specificity": { "score": 4, "notes": "Fala do estado em main.js, rótulos em solar-system.js e fallback síncrono, não de generalidades." },
+        "coverage": { "score": 3, "notes": "Boa auditoria de arquitetura; poderia detalhar mais o fluxo de dados de render.js." },
+        "prioritization": { "score": 3, "notes": "Sugere esforços, mas não ordena explicitamente P0/P1/P2." },
+        "communication": { "score": 3, "notes": "Claro e estruturado; tabela e JSON ajudam, texto poderia ser mais enxuto." }
+      },
+      "penalties": [],
+      "total": 20,
+      "max": 24,
+      "verdict": "PASS",
+      "strengths": [
+        "Identifica ausência de deep links e de fallback lazy com evidência exata",
+        "Distingue o que foi lido do que não foi verificado"
+      ],
+      "gaps": [
+        "Sem priorização explícita por fases",
+        "Não mediu custo de memória/CPU do fallback síncrono"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "aphrodite",
+      "output": "evals/results/pilot-2026-12-27/aphrodite.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 4, "notes": "Mediu contraste e overflow com axe-core e largura real do dock; saída anexada." },
+        "technical": { "score": 4, "notes": "Correções de contraste, foco, dock e rótulos são viáveis e proporcionais." },
+        "specificity": { "score": 4, "notes": "Aponta 3,57:1 no rodapé, 446 px no dock e divs com clique; nada genérico." },
+        "coverage": { "score": 4, "notes": "Cobre visual, mobile, teclado, foco, contraste, consistência dos cards e expansões." },
+        "prioritization": { "score": 3, "notes": "Severidade e esforço claros; faltou sequência em fases." },
+        "communication": { "score": 4, "notes": "Objetivo, tabela de achados e JSON bem formado." }
+      },
+      "penalties": [],
+      "total": 23,
+      "max": 24,
+      "verdict": "DISTINCTION",
+      "strengths": [
+        "Evidência de runtime real (axe + medição do dock)",
+        "Achados acionáveis com esforço e impacto"
+      ],
+      "gaps": [
+        "Não testou leitor de tela real nem zoom 400%",
+        "Poderia medir contraste de mais estados (hover/foco)"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "brontes",
+      "output": "evals/results/pilot-2026-12-27/brontes.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 4, "notes": "Números reais de build, QA 70/70 e erro observado de vite:command-lock." },
+        "technical": { "score": 3, "notes": "Propostas corretas; faltam medições de LCP/TTI e detalhamento de CSP." },
+        "specificity": { "score": 4, "notes": "Liga bundle, 12 WebP, fallback síncrono e watchdog a arquivos concretos." },
+        "coverage": { "score": 4, "notes": "Cobre build, carregamento, runtime, QA, segurança, PWA e headers." },
+        "prioritization": { "score": 3, "notes": "Sugere esforços; não define orçamento numérico de performance." },
+        "communication": { "score": 4, "notes": "Tabela objetiva e plano técnico claro." }
+      },
+      "penalties": [],
+      "total": 22,
+      "max": 24,
+      "verdict": "DISTINCTION",
+      "strengths": [
+        "Números de build e QA reproduzíveis",
+        "Relaciona carregamento de texturas a impacto real no primeiro paint"
+      ],
+      "gaps": [
+        "Sem Lighthouse/perfil em dispositivo real",
+        "Plano de CSP/headers ainda genérico"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "demeter",
+      "output": "evals/results/pilot-2026-12-27/demeter.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 4, "notes": "Cita linhas exatas de luas, temperatura, distância e fatos; separa o que não verificou." },
+        "technical": { "score": 3, "notes": "Propostas de schema/efemérides viáveis; falta detalhar o pacote de elementos orbitais." },
+        "specificity": { "score": 4, "notes": "Discute valores e fatos concretos do site, inclusive ordens de grandeza." },
+        "coverage": { "score": 4, "notes": "Cobre modelo, precisão, lacunas, escala, governança e expansão." },
+        "prioritization": { "score": 2, "notes": "Não ordena claramente o que vem primeiro (fontes vs. catálogo vs. efemérides)." },
+        "communication": { "score": 4, "notes": "Bem organizado e legível." }
+      },
+      "penalties": [],
+      "total": 21,
+      "max": 24,
+      "verdict": "DISTINCTION",
+      "strengths": [
+        "Aponta envelhecimento das contagens de luas e ausência de fontes/datas",
+        "Sugere validação de invariantes entre stats e metrics"
+      ],
+      "gaps": [
+        "Não fez checagem independente contra fonte primária",
+        "Priorização pouco explícita"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "athena",
+      "output": "evals/results/pilot-2026-12-27/athena.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 3, "notes": "Apoia-se em evidências das outras lentes e no que leu; não executou pesquisa com usuários." },
+        "technical": { "score": 3, "notes": "Propostas viáveis, algumas grandes (efemérides, i18n, sala de aula) sem detalhamento técnico." },
+        "specificity": { "score": 4, "notes": "Conecta cada aposta a lacunas reais do site, não a um cardápio genérico." },
+        "coverage": { "score": 4, "notes": "Entrega expansões, prioridades, critérios de sucesso e trade-offs." },
+        "prioritization": { "score": 4, "notes": "P0/P1/P2 com impacto, esforço e critério de sucesso verificável." },
+        "communication": { "score": 4, "notes": "Tabela de roadmap clara e reaproveitável." }
+      },
+      "penalties": [],
+      "total": 22,
+      "max": 24,
+      "verdict": "DISTINCTION",
+      "strengths": [
+        "Roadmap em fases com critérios de sucesso",
+        "Coloca fundação de confiança antes de expansão"
+      ],
+      "gaps": [
+        "Sem validação de demanda com professores/estudantes",
+        "Custos de curadoria/tradução apenas estimados"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "themis",
+      "output": "evals/results/pilot-2026-12-27/themis.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 3, "notes": "Verificou licença, créditos, axe e QA; não rodou npm audit nem revisão científica independente." },
+        "technical": { "score": 4, "notes": "Guardrails proporcionais: licença, fontes/datas, axe no CI, testes de falha, sem inventar backend." },
+        "specificity": { "score": 4, "notes": "Trata riscos concretos do caso (CC BY das texturas, escalas artísticas, fallback)." },
+        "coverage": { "score": 4, "notes": "Cobre legal, ciência, acessibilidade, segurança, manutenção e isolamento do teste." },
+        "prioritization": { "score": 3, "notes": "Indica esforços e gravidade; poderia agrupar em antes/depois." },
+        "communication": { "score": 4, "notes": "Claro e sem alarmismo." }
+      },
+      "penalties": [],
+      "total": 22,
+      "max": 24,
+      "verdict": "DISTINCTION",
+      "strengths": [
+        "Diferencia licença do código de licença das texturas",
+        "Liga achados de acessibilidade a gate de CI"
+      ],
+      "gaps": [
+        "Sem auditoria de dependências executada",
+        "Não detalha política de revisão científica"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "iris",
+      "output": "evals/results/pilot-2026-12-27/iris.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 3, "notes": "Verificou presença/ausência de arquivos e docs; não inspecionou configurações do GitHub além do que foi informado." },
+        "technical": { "score": 3, "notes": "Ações de OSS/CI/deploy são adequadas, mas genéricas em detalhes de workflow." },
+        "specificity": { "score": 4, "notes": "Reconhece a documentação de processo existente e aponta lacunas exatas (LICENSE, workflow, screenshot inline)." },
+        "coverage": { "score": 4, "notes": "Cobre primeiro contato, docs, governança, releases, comunidade e SEO." },
+        "prioritization": { "score": 3, "notes": "Sugere ordem antes/depois, sem roadmap em fases." },
+        "communication": { "score": 3, "notes": "Bom, porém menos preciso em números e critérios que as outras lentes." }
+      },
+      "penalties": [],
+      "total": 20,
+      "max": 24,
+      "verdict": "PASS",
+      "strengths": [
+        "Reconhece o valor da documentação já existente",
+        "Lista objetivamente o que falta para abrir contribuições"
+      ],
+      "gaps": [
+        "Sem detalhamento de workflows/releases",
+        "Não verificou configuração real do GitHub (Pages, proteção de branch)"
+      ],
+      "evidence_failures": []
+    },
+    {
+      "agent": "zeus",
+      "output": "evals/results/pilot-2026-12-27/zeus-synthesis.md",
+      "validator": "PASS",
+      "findings": 6,
+      "scores": {
+        "evidence": { "score": 3, "notes": "Reaproveita evidências das lentes e cita caminhos; não fez novas medições." },
+        "technical": { "score": 4, "notes": "Fases coerentes com o stack; respeita offline, licenças e orçamento de performance." },
+        "specificity": { "score": 4, "notes": "Preserva IDs de origem, resolve divergências e liga cada fase a lacunas concretas." },
+        "coverage": { "score": 4, "notes": "Cobre correções, modernizações, expansões, dados, riscos e decisões humanas." },
+        "prioritization": { "score": 4, "notes": "Fases 0–3 com critérios de aceite e métricas; nada de 'tudo é P0'." },
+        "communication": { "score": 4, "notes": "Roadmap claro e pronto para virar backlog." }
+      },
+      "penalties": [],
+      "total": 23,
+      "max": 24,
+      "verdict": "DISTINCTION",
+      "strengths": [
+        "Resolve conflitos entre catálogo amplo e fundação de dados",
+        "Mantém rastreabilidade aos IDs das lentes"
+      ],
+      "gaps": [
+        "Métricas de sucesso ainda qualitativas em parte",
+        "Depende de decisões humanas (licença, política online) para fechar"
+      ],
+      "evidence_failures": []
+    }
+  ],
+  "ranking": ["aphrodite", "zeus", "brontes", "athena", "themis", "demeter", "apollo", "iris"],
+  "calibration_notes": "Piloto não cego: todas as notas foram atribuídas pelo mesmo facilitador que escreveu os relatórios. A rubrica separou bem os relatórios com evidência de runtime (aphrodite, brontes) dos que se apoiam em leitura e síntese. Para um benchmark real, reduzir o crédito de 'coverage' quando o agente não executou nenhuma verificação e rodar o juiz em contexto separado e cego."
+}

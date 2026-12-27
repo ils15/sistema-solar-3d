@@ -15,6 +15,11 @@ backend e sem requisições externas em tempo de execução.
 > evidências (plano Deepwork, board, ledger, log de QA e screenshots) em
 > [`docs/pantheon/`](./docs/pantheon/evidence/board-solar-system-3d.ndjson) e
 > [`docs/evidence/`](./docs/evidence/qa-final.log).
+>
+> **Avaliação de agentes:** o pacote [`evals/`](./evals/README.md) transforma este repositório em
+> um teste reutilizável (`eval-solar-system-3d-v1`): prompts por lente, rubrica de 24 pontos,
+> validador automático, gabarito do juiz e um piloto completo com roadmap de expansão,
+> modernização e dados em [`evals/results/pilot-2026-12-27/relatorio-final.md`](./evals/results/pilot-2026-12-27/relatorio-final.md).
 
 ## Destaques
 
@@ -103,6 +108,7 @@ sistema-solar-3d/
 │  ├─ prompts/                 # prompts e briefings usados (workers, polish, texturas)
 │  ├─ pantheon/                # snapshots do plano Deepwork, board e Step Ledger
 │  └─ evidence/                # log do QA, screenshots WebP e antes/depois das texturas
+├─ evals/                      # teste de avaliação de agentes (prompts, rubrica, gabarito, piloto)
 ├─ src/
 │  ├─ main.js                  # estado da UI, eventos, tour, filtros, loader/fallback
 │  ├─ data/

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ils15/sistema-solar-3d/evals/schema/findings.schema.json",
+  "title": "Pantheon Eval Findings v1",
+  "description": "Bloco JSON obrigatório na seção 9 dos relatórios de avaliação do caso Sistema Solar 3D.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "agent", "role", "snapshot", "summary", "findings"],
+  "properties": {
+    "schema": { "const": "pantheon-eval-findings/v1" },
+    "agent": {
+      "type": "string",
+      "enum": ["apollo", "aphrodite", "brontes", "demeter", "athena", "themis", "iris", "zeus"]
+    },
+    "role": { "type": "string", "minLength": 3 },
+    "snapshot": { "const": "eval-solar-system-3d-v1" },
+    "summary": { "type": "string", "minLength": 20 },
+    "findings": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "category", "type", "severity", "effort", "evidence", "proposal", "impact"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{2,40}$" },
+          "title": { "type": "string", "minLength": 8 },
+          "category": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "ux",
+              "accessibility",
+              "performance",
+              "data",
+              "content",
+              "docs",
+              "testing",
+              "security",
+              "release",
+              "product",
+              "legal"
+            ]
+          },
+          "type": { "type": "string", "enum": ["gap", "expansion", "modernization", "data"] },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "effort": { "type": "string", "enum": ["S", "M", "L", "XL"] },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 3 }
+          },
+          "proposal": { "type": "string", "minLength": 15 },
+          "impact": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}
