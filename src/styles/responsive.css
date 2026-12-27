@@ -1,0 +1,644 @@
+/* ==========================================================================
+   ÓRBITA — Responsividade, navegação mobile e movimento reduzido
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ≤ 1100px — ajustes intermediários
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .sun-spotlight::before {
+    display: none;
+  }
+
+  .site-nav__link {
+    padding-inline: 11px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 1024px — grids em 2 colunas e bento em 6 colunas
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .planet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .fact-card,
+  .fact-card:nth-child(2),
+  .fact-card:nth-child(3) {
+    grid-column: span 3;
+  }
+
+  .fact-card--featured {
+    grid-column: span 6;
+    grid-row: auto;
+    min-height: 360px;
+  }
+}
+
+/* Durante o tour, o painel encurta para não cobrir a barra de navegação da viagem */
+.hero.is-touring .info-panel {
+  max-height: calc(100svh - var(--header-height) - 238px);
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 900px — header mobile, painel em bottom sheet, hero reposicionado
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .brand__name {
+    font-size: 0.88rem;
+    letter-spacing: 0.2em;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Navegação principal vira dropdown glass */
+  .site-nav {
+    position: fixed;
+    top: calc(var(--header-height) - 4px);
+    left: var(--gutter);
+    right: var(--gutter);
+    z-index: var(--z-mobile-nav);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-lg);
+    background: rgba(7, 10, 24, 0.96);
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: top right;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      visibility var(--dur-base);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+  }
+
+  .site-header.is-open .site-nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .site-nav__link {
+    padding: 13px 16px;
+    border-radius: 12px;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .site-nav__link:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .site-nav__link::after {
+    display: none;
+  }
+
+  /* Hero: conteúdo começa abaixo dos controles da cena */
+  .hero__shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 4, 10, 0.86) 0%,
+        rgba(3, 4, 10, 0.52) 28%,
+        rgba(3, 4, 10, 0.2) 52%,
+        rgba(3, 4, 10, 0.88) 100%
+      );
+  }
+
+  .hero__content {
+    justify-content: flex-start;
+    max-width: 760px;
+    min-height: 100svh;
+    padding-top: calc(var(--header-height) + 76px);
+    padding-bottom: 118px;
+  }
+
+  .hero__lead {
+    max-width: 520px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  /* Controles no topo, ocupando a largura útil */
+  .scene-controls {
+    top: calc(var(--header-height) + 10px);
+    left: 12px;
+    right: 12px;
+    justify-content: center;
+    max-width: none;
+    padding: 7px 9px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .scene-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Painel de informações vira bottom sheet acima do dock */
+  .info-panel {
+    top: auto;
+    right: 10px;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    width: auto;
+    max-height: min(56svh, 500px);
+    padding: 22px 20px 18px;
+    border-radius: 24px;
+    animation-name: sheetIn;
+  }
+
+  .info-panel::before {
+    margin-bottom: 14px;
+  }
+
+  .hero.is-touring .info-panel {
+    bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+    max-height: min(48svh, 440px);
+  }
+
+  /* Barra do tour acima do dock */
+  .tour-bar {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 20px);
+    max-width: 620px;
+    gap: 10px;
+    padding: 10px 10px 10px 15px;
+    border-radius: 20px;
+  }
+
+  .tour-bar__meta {
+    min-width: 76px;
+    max-width: 104px;
+  }
+
+  .tour-bar__actions {
+    gap: 5px;
+  }
+
+  .scene-hint {
+    bottom: 86px;
+    gap: 12px;
+    font-size: 0.68rem;
+    padding: 8px 13px;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sun-spotlight {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .sun-spotlight__copy {
+    flex: 1 1 360px;
+  }
+
+  .sun-spotlight__cta {
+    margin-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 760px — empilhamentos e ajustes de comparação
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+    max-width: 380px;
+  }
+
+  .hero-stat {
+    padding-right: 14px;
+  }
+
+  .hero-stat:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero-stat:nth-child(3),
+  .hero-stat:nth-child(4) {
+    padding-top: 14px;
+    border-top: 1px solid var(--stroke);
+  }
+
+  .hero-stat:nth-child(4) {
+    padding-left: 20px;
+    border-left: 1px solid var(--stroke);
+  }
+
+  .compare-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-note {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+
+  .compare-note__value {
+    flex: none;
+    min-width: 108px;
+    font-size: 1.65rem;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .site-footer__credit {
+    white-space: normal;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 680px — mobile: uma coluna, controles compactos, CTA do header oculto
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .header-cta {
+    display: none;
+  }
+
+  .hero__content {
+    padding-top: calc(var(--header-height) + 76px);
+    padding-bottom: 108px;
+  }
+
+  .hero__title {
+    margin: 14px 0 16px;
+    font-size: clamp(2.7rem, 13vw, 3.8rem);
+  }
+
+  .hero__lead {
+    margin-bottom: 24px;
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__stats {
+    padding-top: 18px;
+  }
+
+  .scene-controls {
+    gap: 5px;
+    padding: 6px 7px;
+  }
+
+  .scene-controls__divider {
+    display: none;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .chip-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 0.72rem;
+  }
+
+  .speed-control {
+    gap: 6px;
+  }
+
+  .speed-control__label {
+    display: none;
+  }
+
+  .speed-control__input {
+    width: 66px;
+  }
+
+  .speed-control__output {
+    min-width: 32px;
+    font-size: 0.7rem;
+  }
+
+  .scene-hint {
+    display: none;
+  }
+
+  .scene-label {
+    gap: 5px;
+    padding: 5px 9px 5px 7px;
+    font-size: 0.68rem;
+  }
+
+  .scene-label__dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .planet-dock {
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 16px);
+    padding: 6px;
+  }
+
+  .dock-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+  }
+
+  .tour-bar {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 16px);
+    padding: 9px 9px 9px 13px;
+    gap: 8px;
+  }
+
+  .tour-bar__meta {
+    min-width: 64px;
+    max-width: 86px;
+  }
+
+  .tour-bar__title {
+    font-size: 0.88rem;
+  }
+
+  .tour-bar__progress {
+    min-width: 40px;
+    gap: 3px;
+  }
+
+  .tour-bar__actions .btn--small {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .tour-bar__actions .icon-btn--sm {
+    width: 32px;
+    height: 32px;
+  }
+
+  .info-panel {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    left: 8px;
+    right: 8px;
+    max-height: min(58svh, 500px);
+    padding: 20px 17px 17px;
+    border-radius: 22px;
+  }
+
+  .hero.is-touring .info-panel {
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+    max-height: min(46svh, 400px);
+  }
+
+  .info-panel__name {
+    font-size: 2rem;
+  }
+
+  .info-panel__description {
+    font-size: 0.84rem;
+  }
+
+  .planet-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .planet-card {
+    padding: 14px 14px 16px;
+  }
+
+  .planet-card__visual {
+    height: 156px;
+  }
+
+  .planet-card__tagline {
+    min-height: 0;
+  }
+
+  .sun-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    border-radius: 26px;
+  }
+
+  .sun-spotlight__copy {
+    flex: none;
+  }
+
+  .sun-spotlight__cta {
+    width: 100%;
+  }
+
+  .compare-card {
+    padding: 20px 16px;
+  }
+
+  .bar-row {
+    grid-template-columns: 70px minmax(0, 1fr) 98px;
+    gap: 9px;
+  }
+
+  .bar-row__label {
+    font-size: 0.75rem;
+  }
+
+  .bar-row__value {
+    font-size: 0.7rem;
+  }
+
+  .facts-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .fact-card,
+  .fact-card:nth-child(2),
+  .fact-card:nth-child(3),
+  .fact-card--featured {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    padding: 22px 20px;
+  }
+
+  .fact-card--featured {
+    min-height: 300px;
+    padding: 26px 20px;
+  }
+
+  .fact-card--featured .fact-card__stat {
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+  }
+
+  .fact-card--featured .fact-card__title {
+    font-size: 1.55rem;
+  }
+
+  .fact-card__stat {
+    font-size: 2.2rem;
+  }
+
+  .site-footer {
+    padding: 42px 0 28px;
+  }
+
+  .site-footer__top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .site-footer__nav {
+    gap: 8px 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 460px — telas pequenas
+   -------------------------------------------------------------------------- */
+@media (max-width: 460px) {
+  .hero__title {
+    font-size: clamp(2.6rem, 13.5vw, 3.3rem);
+  }
+
+  .hero__stats {
+    max-width: none;
+  }
+
+  .hero-stat dd {
+    font-size: 1.35rem;
+  }
+
+  .hero-stat dt {
+    font-size: 0.6rem;
+    letter-spacing: 0.09em;
+  }
+
+  .tour-bar__progress {
+    display: none;
+  }
+
+  .tour-bar {
+    justify-content: space-between;
+  }
+
+  .info-panel__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .info-stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+  }
+
+  .info-stat dt {
+    margin-bottom: 0;
+  }
+
+  .info-stat dd {
+    text-align: right;
+  }
+
+  .compare-note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .compare-note__value {
+    min-width: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Preferência por movimento reduzido
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .planet-card:hover,
+  .fact-card:hover {
+    transform: none;
+  }
+
+  .scroll-cue__line::after {
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Fallback para navegadores sem backdrop-filter
+   -------------------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header.is-scrolled,
+  .site-header.is-open,
+  .scene-controls,
+  .scene-label,
+  .scene-hint,
+  .info-panel,
+  .tour-bar,
+  .planet-dock,
+  .webgl-fallback,
+  .btn--ghost {
+    background-color: rgba(7, 10, 24, 0.95);
+  }
+
+  .site-nav {
+    background-color: rgba(7, 10, 24, 0.99);
+  }
+}
