@@ -508,6 +508,9 @@ async function runMobileTests(browser, baseURL) {
     // Selecionar a Terra pelo dock
     await page.locator('#planet-dock [data-body="terra"]').click();
     await page.waitForSelector('#info-panel:not([hidden])');
+    // O clique automatizado no dock pode rolar a página para centralizar o botão;
+    // num toque real isso não ocorre, então voltamos ao topo antes da evidência.
+    await scrollToTop(page);
     await page.waitForTimeout(2800);
     check((await readInfoName(page)) === 'Terra', `${label}: dock seleciona Terra no mobile`, await readInfoName(page));
     const panelBox = await page.locator('#info-panel').boundingBox();
