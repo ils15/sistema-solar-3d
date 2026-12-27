@@ -520,8 +520,44 @@ e [`src/assets/textures/CREDITS.md`](../src/assets/textures/CREDITS.md).
 | `f9dfdb7` | `chore(pantheon): merge pantheon/eph/solar-polish for step solar-polish` | T07: polish mobile/visual + QA |
 | `3bc4a80` | `chore(pantheon): merge pantheon/eph/solar-qa-framing for step solar-qa-framing` | T07: enquadramento das evidências |
 | `dda8d62` | `feat(solar-system): use realistic planet texture maps with procedural fallback` | Pós-entrega: texturas realistas |
+| `cfc07e5` | `docs: add Pantheon case study, prompts and evidence` | Documentação do processo |
 
-### 13.2 Tamanhos
+### 13.2 Publicação no GitHub
+
+- **Repositório:** <https://github.com/ils15/sistema-solar-3d> — público, branch `main`.
+- **Conta:** `ils15` (Igor Leite da Silva), confirmada no `gh auth status` após login por
+  dispositivo (`gh auth login --hostname github.com --git-protocol https --web --scopes repo`,
+  via WSL/Ubuntu; escopos `gist`, `read:org`, `repo`, `workflow`). O PAT antigo do Windows e o
+  token antigo do `gh` no WSL estavam inválidos e foram substituídos pelo login por dispositivo.
+- **O que foi publicado:** apenas o conteúdo de `sistema-solar-3d/` como raiz do repositório
+  (site, `docs/`, `src/assets/textures/`, `scripts/`, `CONTRACT.md`, `README.md`). O sandbox
+  `D:\teste` com commits antigos de validação **não** foi publicado.
+- **Como o histórico foi extraído:** `git subtree split --prefix=sistema-solar-3d -b site-export
+  HEAD`, preservando as mensagens e a granularidade dos commits do app. O `subtree split` cria
+  novos SHAs; os SHAs acima são os do sandbox de trabalho e equivalem aos seguintes SHAs no
+  GitHub:
+
+| Sandbox (`D:\teste`) | GitHub (`ils15/sistema-solar-3d`) | Mensagem |
+|---|---|---|
+| `478ff8e` | `793f551` | scaffold + contrato + dados |
+| `d08266c` | `4f65896` | integração das 4 fatias |
+| `f9dfdb7` | `1c28a0c` | merge do `solar-polish` |
+| `3bc4a80` | `16d7490` | merge do `solar-qa-framing` |
+| `dda8d62` | `308d850` | texturas realistas |
+| `cfc07e5` | `e413953` | estudo de caso, prompts e evidências |
+
+- **Commits seguintes:** a atualização desta seção de publicação e eventuais ajustes de
+  documentação aparecem no próprio histórico do GitHub depois de `e413953` (o commit final de
+  documentação tem SHA novo, gerado no segundo `subtree split`).
+- **Push:** `git push https://github.com/ils15/sistema-solar-3d.git site-export:main` autenticado
+  pelo helper do `gh` no WSL.
+- **Metadados do repositório:** descrição e tópicos (`threejs`, `vite`, `webgl`,
+  `solar-system`, `pantheon`, `opencode`, `ai-agents`, `educational-project`) configurados via
+  `gh repo edit`.
+- **Prévia local:** `npm run preview -- --port 4173 --strictPort` em `sistema-solar-3d/`
+  (http://localhost:4173). O GitHub Pages não foi ativado; o repositório é código + documentação.
+
+### 13.3 Tamanhos
 
 - **Build:** JS 644,49 kB (gzip 165,45 kB), CSS 59,60 kB (gzip 13,49 kB), 26 módulos.
 - **Texturas reais:** 12 WebP ≈ 2,0 MB; `src/assets/textures/CREDITS.md` documenta cada arquivo.
@@ -529,7 +565,7 @@ e [`src/assets/textures/CREDITS.md`](../src/assets/textures/CREDITS.md).
 - **Evidências versionadas:** screenshots WebP (~0,9 MB), antes/depois (~123 kB), montagem dos
   planetas (~139 kB), log de QA, plano/journal/board/ledger recortados.
 
-### 13.3 Verificação visual
+### 13.4 Verificação visual
 
 - Desktop 1440×900 e mobile 390×844: hero, planeta focado, tour, menu, catálogo, comparativo,
   curiosidades e rodapé revisados em screenshots.

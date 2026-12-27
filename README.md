@@ -5,6 +5,8 @@ astronômicos em uma experiência visual: gire a cena, aproxime-se dos planetas,
 viagem guiada do Sol a Netuno e compare tamanhos e distâncias — tudo no navegador, sem
 backend e sem requisições externas em tempo de execução.
 
+> **Repositório:** <https://github.com/ils15/sistema-solar-3d> (público)
+>
 > **Documentação do processo (exemplo Pantheon):** este projeto foi construído com o comando
 > `/pantheon-teamwork` e serve como estudo de caso real. Veja
 > [`docs/ESTUDO-DE-CASO-PANTHEON.md`](./docs/ESTUDO-DE-CASO-PANTHEON.md) para o passo a passo,
