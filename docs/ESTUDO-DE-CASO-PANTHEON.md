@@ -554,8 +554,22 @@ e [`src/assets/textures/CREDITS.md`](../src/assets/textures/CREDITS.md).
 - **Metadados do repositório:** descrição e tópicos (`threejs`, `vite`, `webgl`,
   `solar-system`, `pantheon`, `opencode`, `ai-agents`, `educational-project`) configurados via
   `gh repo edit`.
-- **Prévia local:** `npm run preview -- --port 4173 --strictPort` em `sistema-solar-3d/`
-  (http://localhost:4173). O GitHub Pages não foi ativado; o repositório é código + documentação.
+- **GitHub Pages:** <https://ils15.github.io/sistema-solar-3d/> — Pages habilitado via API
+  (`gh api -X POST .../pages` e depois `PUT` com `build_type=legacy`, source `gh-pages` / `/`).
+  O deploy é feito pela branch **`gh-pages`**, com o conteúdo de `dist/` + `.nojekyll`, separado
+  da branch `main` (código e documentação). O `base: './'` do Vite mantém os assets relativos,
+  então o mesmo build funciona em `localhost` e no subcaminho do Pages.
+  - **Por que não GitHub Actions na primeira tentativa:** o push de um workflow
+    `deploy-pages.yml` foi recusado pelo GitHub (“refusing to allow an OAuth App to create or
+    update workflow … without `workflow` scope”), pois o token OAuth do `gh` obtido por device
+    flow só recebeu `gist`, `read:org`, `repo`. O deploy por branch não exige esse escopo e foi
+    usado como caminho confiável; para migrar a Actions depois, basta um token com `workflow` e
+    um workflow oficial `upload-pages-artifact`/`deploy-pages`.
+  - **Atualização manual:** `npm run build` e publicar `dist/` (+ `.nojekyll`) na branch
+    `gh-pages` (ex.: `npx gh-pages -d dist --dotfiles`).
+- **Prévia local (opcional):** `npm run preview -- --port 4173 --strictPort` em
+  `sistema-solar-3d/` (http://localhost:4173). Com o Pages ativo, a prévia local deixa de ser
+  necessária para compartilhar o site.
 
 ### 13.3 Tamanhos
 

@@ -5,6 +5,8 @@ astronômicos em uma experiência visual: gire a cena, aproxime-se dos planetas,
 viagem guiada do Sol a Netuno e compare tamanhos e distâncias — tudo no navegador, sem
 backend e sem requisições externas em tempo de execução.
 
+> **Site publicado:** <https://ils15.github.io/sistema-solar-3d/> (GitHub Pages)
+>
 > **Repositório:** <https://github.com/ils15/sistema-solar-3d> (público)
 >
 > **Documentação do processo (exemplo Pantheon):** este projeto foi construído com o comando
@@ -87,6 +89,20 @@ npm run preview
 # QA automatizado (build + preview + Playwright em desktop e mobile)
 npm run qa
 ```
+
+O site publicado fica em **https://ils15.github.io/sistema-solar-3d/**. O deploy é feito pela
+branch **`gh-pages`**, que contém o build de `dist/` mais um arquivo `.nojekyll`; o GitHub Pages
+do repositório está configurado com source `gh-pages` / `/`. Para atualizar o site depois de
+mudanças:
+
+```bash
+npm run build
+npx gh-pages -d dist --dotfiles   # publica dist/ (+ .nojekyll) na branch gh-pages
+```
+
+O `base: './'` do Vite mantém os assets relativos, então o mesmo build funciona em `localhost` e
+no subcaminho do Pages. Um workflow de GitHub Actions pode substituir o passo manual quando o
+token/ambiente tiver o escopo `workflow`.
 
 O `npm run dev` sobe o Vite em `http://localhost:5173` (ou na próxima porta livre).
 O `npm run qa` grava screenshots em `qa-artifacts/` (`desktop-hero.png`, `desktop-full.png`,
