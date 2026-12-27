@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "extracted_from": ".pantheon/ledger/step-ledger.json",
+  "steps": {
+    "solar-scene-3d": {
+      "stepKey": "solar-scene-3d",
+      "objective": "Implementar a cena 3D animada do Sistema Solar em sistema-solar-3d/src/scene/**, seguindo integralmente sistema-solar-3d/CONTRACT.md (seções 3-4, 9-10): criar src/scene/textures.js e src/scene/solar-system.js com createSolarSystem e o controller completo, texturas procedurais, Sol com brilho, 8 planetas, órbitas, cinturão de asteroides, anéis de Saturno/Urano, luas, estrelas, rótulos HTML, raycast, foco de câmera com acompanhamento, controles de pausa/velocidade/órbitas/rótulos/reset, tratamento de erro WebGL e dispose. Sem assets externos, sem dependências novas e sem editar arquivos fora de src/scene/**. Validar com npm install && npm run build no worktree e reportar arquivos, comandos e resultados.",
+      "agent": "aphrodite",
+      "state": "done",
+      "taskType": "feature",
+      "baselineTree": "65178c23e0be17fe0f30b5dfa656283d29ec0174",
+      "baselineRef": "refs/pantheon/step-baselines/solar-scene-3d-72b02be57d22",
+      "ownedFiles": [
+        "sistema-solar-3d/src/scene/**"
+      ],
+      "forbiddenFiles": [
+        "sistema-solar-3d/index.html",
+        "sistema-solar-3d/package.json",
+        "sistema-solar-3d/package-lock.json",
+        "sistema-solar-3d/CONTRACT.md",
+        "sistema-solar-3d/src/data/**",
+        "sistema-solar-3d/src/styles/**",
+        "sistema-solar-3d/src/main.js",
+        "sistema-solar-3d/src/ui/**",
+        "sistema-solar-3d/scripts/**",
+        "sistema-solar-3d/README.md"
+      ],
+      "mutatedFiles": [
+        "sistema-solar-3d/src/scene/solar-system.js",
+        "sistema-solar-3d/src/scene/textures.js"
+      ],
+      "lastMutationAt": 1798367201543,
+      "lastVerifiedAt": 1798367201549,
+      "updatedAt": "2026-12-27T10:26:41.553Z",
+      "ephemeral": {
+        "branch": "pantheon/eph/solar-scene-3d",
+        "baseHead": "478ff8ee98e86a61c44bb346d7da00894316b312",
+        "role": "scene-3d",
+        "worktreeDir": "D:/teste/.pantheon-worktrees/solar-scene-3d",
+        "baseAgent": "aphrodite",
+        "note": "native subagent worktree (spawn_ephemeral denied caller=build)",
+        "verdict": "APPROVE",
+        "reviewedSha": "dfa8acd2d286ffbf5e00dfb08c9c37c9607807c0",
+        "mergedSha": "dfa8acd2d286ffbf5e00dfb08c9c37c9607807c0",
+        "mergeTree": "403f512bd3830926df368e94c9448423ba64ec69",
+        "mergedAt": "2026-12-27T10:21:10.878Z",
+        "mergeCheck": "not_run"
+      },
+      "verificationCommand": "cd sistema-solar-3d && npm run qa",
+      "verificationExitCode": 0,
+      "verificationEvidence": "declared",
+      "verifiedBy": "build",
+      "verificationAttempts": 1,
+      "receiptId": "rcpt_5826f1460e1ee578"
+    },
+    "solar-visual-css": {
+      "stepKey": "solar-visual-css",
+      "objective": "Implementar todo o CSS do site em sistema-solar-3d/src/styles/**, seguindo integralmente sistema-solar-3d/CONTRACT.md (seções 5-7, 9-10): tema cósmico moderno com glassmorphism, loader, header fixo e menu mobile, hero 3D full-bleed, overlay da cena, rótulos, controles, dock de astros, painel de informações, barra de viagem guiada, catálogo, filtros, cards de planetas, spotlight do Sol, gráficos de barras, curiosidades em bento, rodapé, breakpoints (1440x900 e 390x844 sem overflow horizontal), :focus-visible, prefers-reduced-motion, [hidden] e fallback de backdrop-filter. Pode editar apenas src/styles/** (main.css importa tokens.css e os arquivos criados); não importar fontes no CSS e não editar HTML/JS/dados. Validar com npm install && npm run build no worktree e reportar arquivos, comandos e resultados.",
+      "agent": "aphrodite",
+      "state": "done",
+      "taskType": "feature",
+      "baselineTree": "65178c23e0be17fe0f30b5dfa656283d29ec0174",
+      "baselineRef": "refs/pantheon/step-baselines/solar-visual-css-b789f1b15804",
+      "ownedFiles": [
+        "sistema-solar-3d/src/styles/**"
+      ],
+      "forbiddenFiles": [
+        "sistema-solar-3d/index.html",
+        "sistema-solar-3d/package.json",
+        "sistema-solar-3d/package-lock.json",
+        "sistema-solar-3d/CONTRACT.md",
+        "sistema-solar-3d/src/data/**",
+        "sistema-solar-3d/src/scene/**",
+        "sistema-solar-3d/src/main.js",
+        "sistema-solar-3d/src/ui/**",
+        "sistema-solar-3d/scripts/**",
+        "sistema-solar-3d/README.md"
+      ],
+      "mutatedFiles": [
+        "sistema-solar-3d/src/styles/main.css",
+        "sistema-solar-3d/src/styles/base.css",
+        "sistema-solar-3d/src/styles/layout.css",
+        "sistema-solar-3d/src/styles/components.css",
+        "sistema-solar-3d/src/styles/sections.css",
+        "sistema-solar-3d/src/styles/animations.css",
+        "sistema-solar-3d/src/styles/responsive.css"
+      ],
+      "lastMutationAt": 1798367201563,
+      "lastVerifiedAt": 1798367201565,
+      "updatedAt": "2026-12-27T10:26:41.57Z",
+      "ephemeral": {
+        "branch": "pantheon/eph/solar-visual-css",
+        "baseHead": "478ff8ee98e86a61c44bb346d7da00894316b312",
+        "role": "visual-css",
+        "worktreeDir": "D:/teste/.pantheon-worktrees/solar-visual-css",
+        "baseAgent": "aphrodite",
+        "note": "native subagent worktree (spawn_ephemeral denied caller=build)",
+        "verdict": "APPROVE",
+        "reviewedSha": "a2d42d0bc1bdb270d763ed756bd3e556df859c12",
+        "mergedSha": "a2d42d0bc1bdb270d763ed756bd3e556df859c12",
+        "mergeTree": "095504a9b1ce8b738b2fd6937b6f66c207ccbaa0",
+        "mergedAt": "2026-12-27T10:21:13.814Z",
+        "mergeCheck": "not_run"
+      },
+      "verificationCommand": "cd sistema-solar-3d && npm run qa",
+      "verificationExitCode": 0,
+      "verificationEvidence": "declared",
+      "verifiedBy": "build",
+      "verificationAttempts": 1,
+      "receiptId": "rcpt_3e709382f3a66e1f"
+    },
+    "solar-ui-orchestration": {
+      "stepKey": "solar-ui-orchestration",
+      "objective": "Implementar a orquestração completa da UI em sistema-solar-3d/src/main.js (e, se quiser, módulos em src/ui/**), seguindo integralmente sistema-solar-3d/CONTRACT.md (seções 3, 5, 6, 9-10): imports de fontes/CSS, criação da cena via createSolarSystem, loader e fallback WebGL, renderização de cards/gráficos/curiosidades/dots do tour conforme templates, painel de informações, viagem guiada, dock, seleção por clique na cena, controles de pausa/velocidade/órbitas/rótulos/reset, filtros, menu mobile, Escape, scroll/header e prefers-reduced-motion. Não editar HTML, CSS, cena, dados, scripts ou README. Validar com npm install && npm run build no worktree e reportar arquivos, comandos e resultados.",
+      "agent": "brontes",
+      "state": "done",
+      "taskType": "feature",
+      "baselineTree": "65178c23e0be17fe0f30b5dfa656283d29ec0174",
+      "baselineRef": "refs/pantheon/step-baselines/solar-ui-orchestration-3ed4f7200721",
+      "ownedFiles": [
+        "sistema-solar-3d/src/main.js",
+        "sistema-solar-3d/src/ui/**"
+      ],
+      "forbiddenFiles": [
+        "sistema-solar-3d/index.html",
+        "sistema-solar-3d/package.json",
+        "sistema-solar-3d/package-lock.json",
+        "sistema-solar-3d/CONTRACT.md",
+        "sistema-solar-3d/src/data/**",
+        "sistema-solar-3d/src/scene/**",
+        "sistema-solar-3d/src/styles/**",
+        "sistema-solar-3d/scripts/**",
+        "sistema-solar-3d/README.md"
+      ],
+      "mutatedFiles": [
+        "sistema-solar-3d/src/main.js",
+        "sistema-solar-3d/src/ui/render.js"
+      ],
+      "lastMutationAt": 1798367201575,
+      "lastVerifiedAt": 1798367201577,
+      "updatedAt": "2026-12-27T10:26:41.581Z",
+      "ephemeral": {
+        "branch": "pantheon/eph/solar-ui-orchestration",
+        "baseHead": "478ff8ee98e86a61c44bb346d7da00894316b312",
+        "role": "ui-orchestration",
+        "worktreeDir": "D:/teste/.pantheon-worktrees/solar-ui-orchestration",
+        "baseAgent": "brontes",
+        "note": "native subagent worktree (spawn_ephemeral denied caller=build)",
+        "verdict": "APPROVE",
+        "reviewedSha": "e89345ece0037798aed1f4669932236ad2b96a74",
+        "mergedSha": "e89345ece0037798aed1f4669932236ad2b96a74",
+        "mergeTree": "9428880b64056da33830cb988b3449c106ed1945",
+        "mergedAt": "2026-12-27T10:21:16.584Z",
+        "mergeCheck": "not_run"
+      },
+      "verificationCommand": "cd sistema-solar-3d && npm run qa",
+      "verificationExitCode": 0,
+      "verificationEvidence": "declared",
+      "verifiedBy": "build",
+      "verificationAttempts": 1,
+      "receiptId": "rcpt_2446d07b727cd1ca"
+    },
+    "solar-qa-docs": {
+      "stepKey": "solar-qa-docs",
+      "objective": "Criar o QA automatizado e a documentação em sistema-solar-3d/scripts/qa-smoke.mjs e sistema-solar-3d/README.md, seguindo integralmente sistema-solar-3d/CONTRACT.md (seções 5, 6, 8-10): script npm run qa com playwright-core usando Chrome instalado, que roda build, sobe vite preview em porta livre, valida desktop 1440x900 e mobile 390x844 (loader, canvas/cena, conteúdo, interações, filtros, menu mobile, console sem erros, sem overflow horizontal) e salva screenshots em qa-artifacts/; README em português completo. Não editar código do app, package.json ou CONTRACT.md. No worktree do worker o app ainda tem stubs, então validar node --check scripts/qa-smoke.mjs e npm run build (não é esperado que o QA completo passe antes da integração). Reportar arquivos, comandos e resultados.",
+      "agent": "brontes",
+      "state": "done",
+      "taskType": "chore",
+      "baselineTree": "65178c23e0be17fe0f30b5dfa656283d29ec0174",
+      "baselineRef": "refs/pantheon/step-baselines/solar-qa-docs-aaac44f6015a",
+      "ownedFiles": [
+        "sistema-solar-3d/scripts/**",
+        "sistema-solar-3d/README.md"
+      ],
+      "forbiddenFiles": [
+        "sistema-solar-3d/index.html",
+        "sistema-solar-3d/package.json",
+        "sistema-solar-3d/package-lock.json",
+        "sistema-solar-3d/CONTRACT.md",
+        "sistema-solar-3d/src/**"
+      ],
+      "mutatedFiles": [
+        "sistema-solar-3d/scripts/qa-smoke.mjs",
+        "sistema-solar-3d/README.md"
+      ],
+      "lastMutationAt": 1798367201586,
+      "lastVerifiedAt": 1798367201589,
+      "updatedAt": "2026-12-27T10:26:41.593Z",
+      "ephemeral": {
+        "branch": "pantheon/eph/solar-qa-docs",
+        "baseHead": "478ff8ee98e86a61c44bb346d7da00894316b312",
+        "role": "qa-docs",
+        "worktreeDir": "D:/teste/.pantheon-worktrees/solar-qa-docs",
+        "baseAgent": "brontes",
+        "note": "native subagent worktree (spawn_ephemeral denied caller=build)",
+        "verdict": "APPROVE",
+        "reviewedSha": "90d199a1bf788df9fec4be715c8d9b20a69721c8",
+        "mergedSha": "90d199a1bf788df9fec4be715c8d9b20a69721c8",
+        "mergeTree": "62166d1ce7fefdf56c91ea3974bc548846c4efea",
+        "mergedAt": "2026-12-27T10:21:19.222Z",
+        "mergeCheck": "not_run"
+      },
+      "verificationCommand": "cd sistema-solar-3d && npm run qa",
+      "verificationExitCode": 0,
+      "verificationEvidence": "declared",
+      "verifiedBy": "build",
+      "verificationAttempts": 1,
+      "receiptId": "rcpt_33a046710119b34a"
+    },
+    "solar-polish": {
+      "stepKey": "solar-polish",
+      "objective": "Polish pós-integração (T07): corrigir achados da revisão visual — cena (view offset vertical no mobile ao focar astro; tween de câmera em tempo real), CSS (ocultar rótulos enquanto hero editorial visível; shade mobile mais forte e mais claro quando focado; painel bottom sheet e tour mais baixos; menu mobile opaco; html overflow-x clip; alvos de toque), QA (aguardar 2800ms após selecionar astro para screenshot) e vite.config (chunkSizeWarningLimit 800).",
+      "agent": "zeus",
+      "state": "done",
+      "taskType": "refactor",
+      "baselineTree": "8f23fc3ec6abcbbc2da97efd0744c1d76715b580",
+      "baselineRef": "refs/pantheon/step-baselines/solar-polish-ad5fae6935bc",
+      "dependsOn": [
+        "solar-scene-3d",
+        "solar-visual-css",
+        "solar-ui-orchestration",
+        "solar-qa-docs"
+      ],
+      "ownedFiles": [
+        "sistema-solar-3d/src/scene/solar-system.js",
+        "sistema-solar-3d/src/styles/**",
+        "sistema-solar-3d/scripts/qa-smoke.mjs",
+        "sistema-solar-3d/vite.config.js"
+      ],
+      "forbiddenFiles": [
+        "sistema-solar-3d/index.html",
+        "sistema-solar-3d/src/data/**",
+        "sistema-solar-3d/src/main.js",
+        "sistema-solar-3d/src/ui/**",
+        "sistema-solar-3d/package.json",
+        "sistema-solar-3d/package-lock.json"
+      ],
+      "mutatedFiles": [
+        "sistema-solar-3d/README.md",
+        "sistema-solar-3d/scripts/qa-smoke.mjs",
+        "sistema-solar-3d/src/scene/solar-system.js",
+        "sistema-solar-3d/src/styles/base.css",
+        "sistema-solar-3d/src/styles/components.css",
+        "sistema-solar-3d/src/styles/layout.css",
+        "sistema-solar-3d/src/styles/responsive.css",
+        "sistema-solar-3d/vite.config.js"
+      ],
+      "lastMutationAt": 1798368723167,
+      "lastVerifiedAt": 1798368723171,
+      "updatedAt": "2026-12-27T10:52:03.174Z",
+      "ephemeral": {
+        "branch": "pantheon/eph/solar-polish",
+        "baseHead": "d08266ce2e2a36de07204f74760ea7b7ec634daa",
+        "role": "solar-polish",
+        "worktreeDir": "D:/teste/.pantheon-worktrees/solar-polish",
+        "baseAgent": "zeus",
+        "note": "native follow-up worktree (spawn_ephemeral denied caller=build)",
+        "verdict": "APPROVE",
+        "reviewedSha": "e5d538d4916447714a7143d92061d7806a964f02",
+        "mergedSha": "e5d538d4916447714a7143d92061d7806a964f02",
+        "mergeTree": "f835051623f7dd42f524e8b2f0687a7dcae68018",
+        "mergedAt": "2026-12-27T10:50:06.25Z",
+        "mergeCheck": "not_run"
+      },
+      "verificationCommand": "cd sistema-solar-3d && npm run qa",
+      "verificationExitCode": 0,
+      "verificationEvidence": "declared",
+      "verifiedBy": "build",
+      "verificationAttempts": 1,
+      "receiptId": "rcpt_89f2241caab9057f"
+    },
+    "solar-qa-framing": {
+      "stepKey": "solar-qa-framing",
+      "objective": "Estabilizar o enquadramento das evidências do QA mobile: após clicar no dock e abrir o painel, retornar ao topo com rolagem instantânea antes de aguardar o voo de câmera e capturar mobile-planet.png, evitando que o auto-scroll do Playwright desloque o hero para fora da viewport nas evidências. Editar somente sistema-solar-3d/scripts/qa-smoke.mjs e validar com npm run qa.",
+      "agent": "zeus",
+      "state": "done",
+      "taskType": "chore",
+      "baselineTree": "f835051623f7dd42f524e8b2f0687a7dcae68018",
+      "baselineRef": "refs/pantheon/step-baselines/solar-qa-framing-b69d9da67a7c",
+      "dependsOn": [
+        "solar-polish"
+      ],
+      "ownedFiles": [
+        "sistema-solar-3d/scripts/qa-smoke.mjs"
+      ],
+      "forbiddenFiles": [
+        "sistema-solar-3d/src/**",
+        "sistema-solar-3d/index.html",
+        "sistema-solar-3d/package.json"
+      ],
+      "mutatedFiles": [
+        "sistema-solar-3d/scripts/qa-smoke.mjs"
+      ],
+      "lastMutationAt": 1798369028793,
+      "lastVerifiedAt": 1798369028796,
+      "updatedAt": "2026-12-27T10:57:08.799Z",
+      "ephemeral": {
+        "branch": "pantheon/eph/solar-qa-framing",
+        "baseHead": "f9dfdb77fa7ccb9097a32384ef482ce7605ddc9f",
+        "role": "solar-qa-framing",
+        "worktreeDir": "D:/teste/.pantheon-worktrees/solar-qa-framing",
+        "baseAgent": "zeus",
+        "note": "native follow-up worktree (spawn_ephemeral denied caller=build)",
+        "verdict": "APPROVE",
+        "reviewedSha": "2df4040a851f97274c4aa8f116eee852b5b66357",
+        "mergedSha": "2df4040a851f97274c4aa8f116eee852b5b66357",
+        "mergeTree": "6abd86f647fc180779de05654959e2c8ed3227d6",
+        "mergedAt": "2026-12-27T10:54:19.084Z",
+        "mergeCheck": "not_run"
+      },
+      "verificationCommand": "cd sistema-solar-3d && npm run qa",
+      "verificationExitCode": 0,
+      "verificationEvidence": "declared",
+      "verifiedBy": "build",
+      "verificationAttempts": 1,
+      "receiptId": "rcpt_1a24ab6b0ca6fffb"
+    }
+  }
+}

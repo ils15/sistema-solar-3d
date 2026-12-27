@@ -5,6 +5,15 @@ astronômicos em uma experiência visual: gire a cena, aproxime-se dos planetas,
 viagem guiada do Sol a Netuno e compare tamanhos e distâncias — tudo no navegador, sem
 backend e sem requisições externas em tempo de execução.
 
+> **Documentação do processo (exemplo Pantheon):** este projeto foi construído com o comando
+> `/pantheon-teamwork` e serve como estudo de caso real. Veja
+> [`docs/ESTUDO-DE-CASO-PANTHEON.md`](./docs/ESTUDO-DE-CASO-PANTHEON.md) para o passo a passo,
+> decisões, bloqueios de harness, revisões do `@themis`, merges, QA e a melhoria posterior de
+> texturas. Os prompts usados estão em [`docs/prompts/`](./docs/prompts/README.md) e as
+> evidências (plano Deepwork, board, ledger, log de QA e screenshots) em
+> [`docs/pantheon/`](./docs/pantheon/evidence/board-solar-system-3d.ndjson) e
+> [`docs/evidence/`](./docs/evidence/qa-final.log).
+
 ## Destaques
 
 - **Cena 3D em tempo real (Three.js/WebGL)**: Sol com brilho e textura animada, oito planetas
@@ -85,7 +94,13 @@ sistema-solar-3d/
 ├─ public/
 │  └─ favicon.svg              # ícone (planeta com órbita)
 ├─ scripts/
-│  └─ qa-smoke.mjs             # QA Playwright (npm run qa)
+│  ├─ qa-smoke.mjs             # QA Playwright (npm run qa)
+│  └─ prepare-textures.mjs     # preparo opcional dos mapas reais (requer sharp)
+├─ docs/
+│  ├─ ESTUDO-DE-CASO-PANTHEON.md  # como o site foi feito com /pantheon-teamwork
+│  ├─ prompts/                 # prompts e briefings usados (workers, polish, texturas)
+│  ├─ pantheon/                # snapshots do plano Deepwork, board e Step Ledger
+│  └─ evidence/                # log do QA, screenshots WebP e antes/depois das texturas
 ├─ src/
 │  ├─ main.js                  # estado da UI, eventos, tour, filtros, loader/fallback
 │  ├─ data/
